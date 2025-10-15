@@ -80,12 +80,12 @@ const template = (d: DataRecord) => `${formatDate(d.date)}: ${formatNumber(d.amo
       <VisLine
         :x="x"
         :y="y"
-        color="var(--ui-primary)"
+        color="var(--primary)"
       />
       <VisArea
         :x="x"
         :y="y"
-        color="var(--ui-primary)"
+        color="var(--primary)"
         :opacity="0.1"
       />
 
@@ -96,7 +96,7 @@ const template = (d: DataRecord) => `${formatDate(d.date)}: ${formatNumber(d.amo
       />
 
       <VisCrosshair
-        color="var(--ui-primary)"
+        color="var(--primary)"
         :template="template"
       />
 
@@ -107,14 +107,14 @@ const template = (d: DataRecord) => `${formatDate(d.date)}: ${formatNumber(d.amo
 
 <style scoped>
 .unovis-xy-container {
-  --vis-crosshair-line-stroke-color: var(--ui-primary);
-  --vis-crosshair-circle-stroke-color: var(--ui-bg);
+  --vis-crosshair-line-stroke-color: var(--primary);
+  --vis-crosshair-circle-stroke-color: var(--primary);
 
   --vis-axis-grid-color: var(--ui-border);
   --vis-axis-tick-color: var(--ui-border);
   --vis-axis-tick-label-color: var(--ui-text-dimmed);
 
-  --vis-tooltip-background-color: var(--ui-bg);
+  --vis-tooltip-background-color: var(--primary);
   --vis-tooltip-border-color: var(--ui-border);
   --vis-tooltip-text-color: var(--ui-text-highlighted);
 }

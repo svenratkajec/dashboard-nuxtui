@@ -9,13 +9,13 @@ const props = defineProps<{
 function formatCurrency(value: number): string {
   return value.toLocaleString('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'EUR',
     maximumFractionDigits: 0
   })
 }
 
 const baseStats = [{
-  title: 'Customers',
+  title: 'Novi upisi',
   icon: 'i-lucide-users',
   minValue: 400,
   maxValue: 1000,
@@ -64,7 +64,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
 </script>
 
 <template>
-  <UPageGrid class="lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-px">
+  <UPageGrid class="lg:grid-cols-4 gap-4">
     <UPageCard
       v-for="(stat, index) in stats"
       :key="index"
@@ -73,12 +73,12 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
       to="/customers"
       variant="subtle"
       :ui="{
-        container: 'gap-y-1.5',
+        container: 'gap-y-1.5 ring-1 ring-primary/20 rounded',
         wrapper: 'items-start',
         leading: 'p-2.5 rounded-full bg-primary/10 ring ring-inset ring-primary/25 flex-col',
         title: 'font-normal text-muted text-xs uppercase'
       }"
-      class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1"
+      class="lg:rounded-none first:rounded-l-lg last:rounded-r-lg hover:z-1 ring-0"
     >
       <div class="flex items-center gap-2">
         <span class="text-2xl font-semibold text-highlighted">
@@ -88,7 +88,7 @@ const { data: stats } = await useAsyncData<Stat[]>('stats', async () => {
         <UBadge
           :color="stat.variation > 0 ? 'success' : 'error'"
           variant="subtle"
-          class="text-xs"
+          class="text-sm"
         >
           {{ stat.variation > 0 ? '+' : '' }}{{ stat.variation }}%
         </UBadge>
